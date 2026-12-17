@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM Preset Finder | Cari preset dari link TikTok</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--ink:#16121f;--card:#fff;--pink:#ff5d8f;--lime:#c6f432;--cyan:#39e6e0;--yellow:#ffd93d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(#16121f22 1.5px,transparent 1.5px);background-size:22px 22px;min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+main{max-width:720px;margin:auto;padding:24px 16px 48px;position:relative;z-index:1}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#deco span{position:absolute;opacity:.3;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-22px) rotate(18deg)}}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:16px}
+.tape{background:var(--ink);color:var(--lime);overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:700;position:relative;z-index:1}
+.tape div{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+header{margin:20px 0 24px}
+h1{font-size:clamp(2.3rem,10vw,4rem);margin-bottom:10px}
+.search{background:var(--yellow)}
+label{font-weight:700;display:block;margin-bottom:8px}
+input{width:100%;font:600 1rem 'Space Grotesk',sans-serif;padding:14px;border:3px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:700 .95rem 'Space Grotesk',sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:focus-visible,input:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+.btn:disabled{opacity:.6;cursor:wait}
+.main{background:var(--pink);flex:1}
+.cyan{background:var(--cyan)}.lime{background:var(--lime)}.on{background:var(--ink);color:#fff}
+section{margin-top:26px}
+#status{font-weight:700}
+.video{display:flex;gap:14px;align-items:flex-start}
+.video img{width:96px;border:3px solid var(--ink);border-radius:10px}
+.min{min-width:0;flex:1;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{border:2px solid var(--ink);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700;background:var(--lime)}
+.preset{margin-top:18px}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.who img{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink)}
+.detail{background:var(--bg);border:2px dashed var(--ink);border-radius:8px;padding:10px;font-size:.88rem;overflow-wrap:anywhere;max-height:110px;overflow:auto}
+.steps{display:grid;gap:14px}
+.steps .box:nth-child(1){background:var(--cyan)}.steps .box:nth-child(2){background:var(--lime)}.steps .box:nth-child(3){background:var(--pink)}
+footer{text-align:center;margin-top:32px;font-weight:700}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="deco" aria-hidden="true"></div>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<main>
+<header>
+  <h1>AM Preset Finder 🎬</h1>
+  <p>POV: kamu nemu jedag jedug keren di TikTok. Tempel link-nya, kami cari preset di komentar, balasan, bio, dan deskripsi.</p>
+</header>
+
+<form class="box search" id="form">
+  <label for="url">🔗 Link video TikTok</label>
+  <input id="url" type="url" placeholder="https://vm.tiktok.com/xxxx/" required autocomplete="off">
+  <div class="row">
+    <button type="button" class="btn" id="paste">📋 Tempel</button>
+    <button class="btn main" id="go">🔍 Cari preset</button>
+  </div>
+</form>
+
+<section class="box" id="status" role="status" hidden></section>
+<section id="result" hidden>
+  <div class="box video" id="video"></div>
+  <div class="row" id="filters"></div>
+  <div id="list"></div>
+</section>
+
+<section>
+  <h2>📱 Tutorial part 1: cara pakainya</h2>
+  <div class="steps" style="margin-top:14px">
+    <div class="box"><h3>🔗 Step 1: salin link</h3><p>Buka TikTok, tekan Bagikan, lalu Salin tautan.</p></div>
+    <div class="box"><h3>🚀 Step 2: tempel dan cari</h3><p>Tunggu sebentar, mesinnya lagi ngubek-ngubek komen 👀</p></div>
+    <div class="box"><h3>✨ Step 3: import ke AM</h3><p>Preset 5MB: buka link-nya. File XML: download lalu import di Alight Motion.</p></div>
+  </div>
+</section>
+<footer>💜 Like, follow, and save biar nggak hilang #fyp #presetam<br>Hargai kreator: cantumkan kredit saat memakai presetnya.</footer>
+</main>
+
+<script>
+const API = 'https://api.nexadev.my.id/api/ampreset?url=';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const safe = u => /^https:\/\//i.test(u || '') ? esc(u) : '';
+const num = n => Number(n || 0).toLocaleString('id-ID');
+let presets = [];
+
+// ikon latar acak
+const icons = ['🎬','✨','🎵','🔥','💻','📱','⚡','🎨','🚀','👾','💜','⭐','🎧','{ }','</>'];
+for (let i = 0; i < 28; i++) {
+  const s = document.createElement('span');
+  s.textContent = icons[Math.floor(Math.random() * icons.length)];
+  s.style.cssText = `left:${Math.random()*94}%;top:${Math.random()*96}%;font-size:${18+Math.random()*30}px;animation-delay:-${Math.random()*7}s`;
+  $('deco').appendChild(s);
+}
+$('tape').textContent = '⚡ Tutorial TikTok Developer 💻 cari preset AM otomatis 🎬 wait till the end 👀 #fyp #alightmotion '.repeat(6);
+
+function status(msg) {
+  $('status').hidden = !msg;
+  $('status').innerHTML = msg;
+}
+
+$('paste').onclick = async () => {
+  try { $('url').value = (await navigator.clipboard.readText()).trim(); }
+  catch { $('url').focus(); status('Browser menolak akses clipboard. Tekan lama kolom link lalu pilih Tempel.'); }
+};
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const link = $('url').value.trim();
+  let host = '';
+  try { host = new URL(link).hostname; } catch {}
+  if (!/(^|\.)tiktok\.com$/i.test(host)) return status('⚠️ Itu bukan link TikTok. Contoh: https://vm.tiktok.com/xxxx/');
+
+  const endpoint = API + encodeURIComponent(link);
+  $('go').disabled = true;
+  $('result').hidden = true;
+  status('⏳ Lagi scan komentar dan balasan...');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 60000);
+  try {
+    const res = await fetch(endpoint, { signal: ctrl.signal });
+    if (!res.ok) throw new Error('Server membalas kode ' + res.status);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.message || data.error || 'API gagal memproses link ini');
+    render(data);
+  } catch (err) {
+    const why = err.name === 'AbortError' ? 'Server terlalu lama merespons' : err.message;
+    status(`❌ ${esc(why)}. Coba lagi, atau <a href="${esc(endpoint)}" target="_blank" rel="noopener">cek respons API langsung</a>.`);
+  } finally {
+    clearTimeout(timer);
+    $('go').disabled = false;
+  }
+};
+
+function render(d) {
+  const v = d.video || {}, a = d.author || {}, sc = d.scanned || {};
+  presets = d.presets || [];
+  $('video').innerHTML = `
+    ${safe(v.cover) ? `<img src="${safe(v.cover)}" alt="Sampul video" referrerpolicy="no-referrer">` : ''}
+    <div class="min">
+      <h3>${esc(a.nickname)}</h3><b>@${esc(a.username)}</b>
+      <p>${esc(v.description)}</p>
+      ${a.bio ? `<p>Bio: ${esc(a.bio)}</p>` : ''}
+      <div class="tags">
+        <span class="tag">👁 ${num(v.views)}</span><span class="tag">❤️ ${num(v.likes)}</span>
+        <span class="tag">💬 ${num(sc.comments)} komen discan</span><span class="tag">↩️ ${num(sc.replies)} balasan</span>
+      </div>
+    </div>`;
+
+  const types = ['semua', ...new Set(presets.map(p => p.type))];
+  $('filters').innerHTML = types.map((t, i) => `<button class="btn ${i ? '' : 'on'}" data-t="${esc(t)}">${esc(t.toUpperCase())}</button>`).join('');
+  $('result').hidden = false;
+  list('semua');
+  status(presets.length ? `🎉 Ketemu ${presets.length} preset!` : '🥲 Belum ada preset di video ini. Coba video lain dari kreator yang sama.');
+}
+
+function list(type) {
+  const where = { comment: 'Komentar', reply: 'Balasan', bio: 'Bio', desc: 'Deskripsi', description: 'Deskripsi' };
+  $('list').innerHTML = presets.filter(p => type === 'semua' || p.type === type).map(p => `
+    <article class="box preset">
+      <div class="who">
+        ${safe(p.thumb) ? `<img src="${safe(p.thumb)}" alt="" referrerpolicy="no-referrer">` : ''}
+        <div class="min"><b>${esc(p.commenter || 'Tanpa nama')}</b>
+          <div class="tags">
+            <span class="tag">${esc(String(p.type).toUpperCase())}</span>
+            <span class="tag">${esc(where[p.source] || p.source)}</span>
+            ${p.byAuthor ? '<span class="tag">✅ Kreator</span>' : ''}
+            ${p.pinned ? '<span class="tag">📌 Disematkan</span>' : ''}
+          </div>
+        </div>
+      </div>
+      <p class="detail">${esc(p.detail)}</p>
+      <div class="row">
+        ${safe(p.url) ? `<a class="btn cyan" href="${safe(p.url)}" target="_blank" rel="noopener noreferrer">🚀 Buka preset</a>` : ''}
+        ${safe(p.download) ? `<a class="btn lime" href="${safe(p.download)}" target="_blank" rel="noopener noreferrer">⬇️ Download</a>` : ''}
+        <button class="btn" data-copy="${safe(p.url)}">📄 Salin link</button>
+      </div>
+    </article>`).join('');
+}
+
+$('result').onclick = async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.t) {
+    document.querySelectorAll('#filters .btn').forEach(x => x.classList.toggle('on', x === b));
+    list(b.dataset.t);
+  } else if ('copy' in b.dataset) {
+    const url = b.dataset.copy;
+    try { await navigator.clipboard.writeText(url); b.textContent = '✅ Tersalin'; }
+    catch { prompt('Salin link ini:', url); }
+  }
+};
+</script>
+</body>
+</html>
